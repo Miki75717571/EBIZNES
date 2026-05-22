@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umowa - dokument przykładowy</title>
+    <style>
+        body {
+            font-family: Times New Roman, serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 100px;
+            color: rgba(200, 0, 0, 0.1);
+            font-weight: bold;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .section {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .parties {
+            margin-bottom: 30px;
+        }
+        .party {
+            margin-bottom: 15px;
+        }
+        .signature-section {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: center;
+        }
+        .signature-field {
+            border-top: 1px solid #000;
+            padding-top: 10px;
+            font-size: 12px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        p {
+            margin: 8px 0;
+        }
+        ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">DOKUMENT PRZYKŁADOWY</div>
+
+    <div class="container">
+        <div class="warning">
+            Dokument przykładowy do prezentacji układu i treści.
+        </div>
+
+        <div class="title">
+            UMOWA O WYNAJĘCIE SPRZĘTU I USŁUGI MONTAŻU / DEMONTAŻU
+        </div>
+
+        <div class="section">
+            <p>Zawarta w dniu 22 maja 2026 roku w Warszawie pomiędzy:</p>
+        </div>
+
+        <div class="parties">
+            <div class="party">
+                <strong>EVENTCORE SP. Z O.O.</strong><br>
+                z siedzibą w Warszawie, ul. Główna 123<br>
+                NIP: 123-456-78-90<br>
+                Regon: 123456789<br>
+                reprezentowana przez: Zarząd
+            </div>
+            <p style="font-weight: bold;">dalej zwane „WYNAJMUJĄCYM"</p>
+        </div>
+
+        <div class="parties">
+            <div class="party">
+                <strong>JAN KOWALSKI</strong><br>
+                ur. XX.XX.XXXX<br>
+                Zamieszkały/a: Warszawa, ul. Eventowa 456<br>
+                PESEL: 123-456-789-00<br>
+                Telefon: +48 123 456 789<br>
+                Email: jan.kowalski@example.com
+            </div>
+            <p style="font-weight: bold;">dalej zwany/a „WYNAJMUJĄCYM"</p>
+        </div>
+
+        <div class="section-title">§ 1. Przedmiot umowy</div>
+        <div class="section">
+            <p>
+                1.1. Wynajmujący oddaje w najem Wynajmującemu następujący sprzęt oraz usługi:
+            </p>
+            <ol>
+                <li>Zestaw Nagłośnieniowy PRO</li>
+                <li>Mikrofon Bezprzewodowy Shure</li>
+                <li>Usługę montażu i demontażu sprzętu</li>
+            </ol>
+            <p>
+                1.2. Wynajętego sprzętu Wynajmujący będzie udzielał przez czas trwania umowy.
+            </p>
+        </div>
+
+        <div class="section-title">§ 2. Okres wynajmu</div>
+        <div class="section">
+            <p>
+                2.1. Okres wynajmu rozpoczyna się dnia 22 maja 2026 roku o godz. 08:00<br>
+                2.2. Okres wynajmu kończy się dnia 22 maja 2026 roku o godz. 18:00<br>
+                2.3. Całkowita długość wynajmu: 1 dzień (bez weekendów i dni świątecznych)
+            </p>
+        </div>
+
+        <div class="section-title">§ 3. Wynagrodzenie</div>
+        <div class="section">
+            <p>
+                3.1. Wynajmujący zobowiązuje się zapłacić Wynajmującemu za usługi i sprzęt kwotę: 2.029,50 PLN (brutto)<br>
+                3.2. Zapłata powinna nastąpić w terminie 7 dni od daty wystawienia faktury, na konto Wynajmującego<br>
+                3.3. Forma płatności: Przelew bankowy
+            </p>
+        </div>
+
+        <div class="section-title">§ 4. Obowiązki wynajmującego</div>
+        <div class="section">
+            <ol>
+                <li>Wynajmujący zobowiązuje się do prawidłowego użytkowania wynajętego sprzętu</li>
+                <li>Wynajmujący ponosi odpowiedzialność za zniszczenia sprzętu powstałe wskutek jego zaniedbania</li>
+                <li>Wynajmujący zobowiązuje się zwrócić sprzęt w stanie niepogorszonym</li>
+                <li>Wynajmujący zobowiązuje się do zapłaty ewentualnych kosztów naprawy sprzętu zniszczonego</li>
+            </ol>
+        </div>
+
+        <div class="section-title">§ 5. Postanowienia końcowe</div>
+        <div class="section">
+            <p>
+                5.1. Niniejsza umowa wchodzi w życie z chwilą jej podpisania.<br>
+                5.2. Wszelkie zmiany wymagają pisemnej zgody obu stron.<br>
+                5.3. Umowę rządzi prawo polskie.
+            </p>
+        </div>
+
+        <div style="margin-top: 40px; font-size: 12px; color: #666; text-align: center;">
+            <p style="color: #c00; font-weight: bold;">
+                Dokument przykładowy - nie stanowi wiążącej umowy prawnej.
+            </p>
+        </div>
+
+        <div class="signature-section">
+            <div>
+                <div style="font-weight: bold; margin-bottom: 20px;">Wynajmujący (EventCore)</div>
+                <div class="signature-field">
+                    <div>Podpis: ___________________</div>
+                </div>
+            </div>
+            <div>
+                <div style="font-weight: bold; margin-bottom: 20px;">Wynajmujący (Klient)</div>
+                <div class="signature-field">
+                    <div>Podpis: ___________________</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

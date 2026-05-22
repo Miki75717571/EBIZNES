@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { MapPin, Navigation, CheckSquare, Phone, AlertTriangle } from 'lucide-react';
+import { MapPin, Navigation, CheckSquare, Phone, AlertTriangle, Copy } from 'lucide-react';
+import { useToast } from '../hooks/useToast';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const TASKS = [
   { 
@@ -14,10 +16,25 @@ const TASKS = [
 ];
 
 export default function TechnicianView() {
-  const [tasks, setTasks] = useState(TASKS);
+  const { addToast } = useToast();
+  const [tasks, setTasks] = useLocalStorage('eventcore_tasks', TASKS);
 
   const completeTask = (id: string) => {
     setTasks(tasks.map(t => t.id === id ? { ...t, status: 'completed' } : t));
+    addToast('✓ Montaż zaznaczony jako zakończony', 'success', 3000);
+  };
+
+  const reportProblem = (id: string) => {
+    addToast('[SYMULACJA] Problem zgłoszony - Manager otrzyma powiadomienie SMS', 'warning', 3000);
+  };
+
+  const showNavigation = (address: string) => {
+    addToast(`[SYMULACJA] Uruchamianie nawigacji do: ${address}`, 'info', 2000);
+  };
+
+  const copyPhone = (phone: string) => {
+    navigator.clipboard.writeText(phone);
+    addToast('Numer telefonu skopiowany', 'success', 2000);
   };
 
   return (
@@ -28,13 +45,13 @@ export default function TechnicianView() {
         </div>
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Witaj, Tomasz</h2>
-          <p className="text-gray-500">Twój harmonogram na dzisiaj (22 maja 2026)</p>
+          <p className="text-gray-500">Twój harmonogram na dzisiaj ({new Date().toLocaleDateString('pl-PL')})</p>
         </div>
       </div>
 
       <div className="space-y-6">
         {tasks.map(task => (
-          <div key={task.id} className={`bg-white rounded-xl border ${task.status === 'completed' ? 'border-green-200 bg-green-50/30' : 'border-gray-200'} shadow-sm overflow-hidden`}>
+          <div key={task.id} className={`bg-white rounded-xl border ${task.status === 'completed' ? 'border-green-200 bg-green-50/30' : 'border-gray-200'} shadow-sm overflow-hidden hover:shadow-md transition-shadow`}>
             <div className={`px-6 py-3 border-b flex justify-between items-center ${task.status === 'completed' ? 'bg-green-100 border-green-200' : 'bg-gray-50 border-gray-200'}`}>
               <span className="font-mono font-semibold text-gray-700">{task.id}</span>
               <span className="font-bold text-lg">{task.time}</span>
@@ -47,7 +64,14 @@ export default function TechnicianView() {
                     <h3 className="text-lg font-bold text-gray-900">{task.address}</h3>
                     <div className="flex items-center gap-2 text-gray-600 mt-1">
                       <Phone size={16} />
-                      <span>{task.client} ({task.phone})</span>
+                      <span>{task.client}</span>
+                      <button
+                        onClick={() => copyPhone(task.phone)}
+                        className="ml-auto flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium"
+                      >
+                        <Copy size={14} />
+                        {task.phone}
+                      </button>
                     </div>
                   </div>
 
@@ -64,12 +88,18 @@ export default function TechnicianView() {
                   </div>
                 </div>
 
-                <div className="sm:w-48 flex flex-col gap-3">
-                  <button className="w-full py-2.5 bg-gray-100 text-gray-800 font-medium rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                <div className="sm:w-56 flex flex-col gap-3">
+                  <button
+                    onClick={() => showNavigation(task.address)}
+                    className="w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+                  >
                     <Navigation size={18} />
                     Nawiguj
                   </button>
-                  <button className="w-full py-2.5 bg-red-50 text-red-600 font-medium rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center gap-2">
+                  <button
+                    onClick={() => reportProblem(task.id)}
+                    className="w-full py-2.5 bg-red-50 text-red-600 font-medium rounded-lg hover:bg-red-100 transition-colors flex items-center justify-center gap-2 border border-red-200"
+                  >
                     <AlertTriangle size={18} />
                     Zgłoś problem
                   </button>
@@ -79,8 +109,14 @@ export default function TechnicianView() {
                       className="w-full py-2.5 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2 mt-auto"
                     >
                       <CheckSquare size={18} />
-                      Zakończ montaż
+                      Zakończ montaż ✓
                     </button>
+                  )}
+                  {task.status === 'completed' && (
+                    <div className="w-full py-2.5 bg-green-100 text-green-700 font-medium rounded-lg flex items-center justify-center gap-2 border border-green-300">
+                      <CheckSquare size={18} />
+                      Zakończono
+                    </div>
                   )}
                 </div>
               </div>

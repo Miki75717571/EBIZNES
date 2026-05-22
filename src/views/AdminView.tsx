@@ -1,4 +1,6 @@
-import { BarChart3, Package, Users, FileText, TrendingUp, AlertCircle } from 'lucide-react';
+import { BarChart3, Package, Users, FileText, TrendingUp, AlertCircle, Download } from 'lucide-react';
+import { useToast } from '../hooks/useToast';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const STATS = [
   { label: 'Przychód (maj)', value: '124 500 PLN', icon: <TrendingUp size={24} />, color: 'text-green-600', bg: 'bg-green-100' },
@@ -15,21 +17,56 @@ const INVENTORY = [
 ];
 
 export default function AdminView() {
+  const { addToast } = useToast();
+  const [inventory, setInventory] = useLocalStorage('eventcore_inventory', INVENTORY);
+
+  const generateReport = () => {
+    addToast('[SYMULACJA] Generowanie raportu miesięcznego...', 'info', 2000);
+    setTimeout(() => {
+      addToast('✓ Raport wygenerowany i wysłany na email', 'success', 3000);
+    }, 2000);
+  };
+
+  const downloadReport = () => {
+    addToast('[SYMULACJA] Pobieranie raportu finansowego...', 'info', 2000);
+    const link = document.createElement('a');
+    link.href = '/sample-report.html';
+    link.download = 'raport-maj-2026-WZOR.html';
+    link.click();
+  };
+
+  const restockEquipment = (id: string) => {
+    setInventory(inventory.map(item =>
+      item.id === id ? { ...item, available: item.available + 2, total: item.total + 2 } : item
+    ));
+    addToast(`[TEST] Sprzęt ${id} dołożony do magazynu`, 'success', 2500);
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold text-gray-900">Panel Administratora</h2>
         <div className="flex gap-3">
-          <button className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium flex items-center gap-2">
+          <button
+            onClick={generateReport}
+            className="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium flex items-center gap-2 transition-colors"
+          >
             <FileText size={18} />
             Generuj Raport
+          </button>
+          <button
+            onClick={downloadReport}
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center gap-2 transition-colors"
+          >
+            <Download size={18} />
+            Pobierz PDF
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {STATS.map((stat, idx) => (
-          <div key={idx} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+          <div key={idx} className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
             <div className={`p-4 rounded-lg ${stat.bg} ${stat.color}`}>
               {stat.icon}
             </div>
@@ -47,7 +84,7 @@ export default function AdminView() {
             <BarChart3 size={20} className="text-gray-500" />
             Stan Magazynu
           </h3>
-          <button className="text-sm text-blue-600 font-medium hover:text-blue-800">Dodaj sprzęt</button>
+          <span className="text-xs text-gray-500 font-medium">[DANE TESTOWE] Zaktualizowane: {new Date().toLocaleTimeString('pl-PL')}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -62,7 +99,7 @@ export default function AdminView() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {INVENTORY.map((item, idx) => (
+              {inventory.map((item, idx) => (
                 <tr key={idx} className="hover:bg-gray-50 transition-colors">
                   <td className="px-6 py-4 font-mono text-sm text-gray-500">{item.id}</td>
                   <td className="px-6 py-4 font-medium text-gray-900">{item.name}</td>
@@ -78,7 +115,12 @@ export default function AdminView() {
                   </td>
                   <td className="px-6 py-4 text-center font-medium text-gray-700">{item.total}</td>
                   <td className="px-6 py-4 text-right">
-                    <button className="text-blue-600 hover:text-blue-800 text-sm font-medium">Edytuj</button>
+                    <button
+                      onClick={() => restockEquipment(item.id)}
+                      className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                    >
+                      Uzupełnij
+                    </button>
                   </td>
                 </tr>
               ))}

@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { MapPin, Calendar, Clock, User, Check } from 'lucide-react';
+import { MapPin, Calendar, Clock, User, Check, FileText } from 'lucide-react';
+import { useToast } from '../hooks/useToast';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 const MOCK_ORDERS = [
   { id: 'ORD-2026-001', client: 'Jan Kowalski', items: ['Zestaw Nagłośnieniowy PRO', 'Mikrofon Bezprzewodowy Shure'], address: 'Hotel Bristol, Warszawa', date: '2026-06-15', status: 'Nowe' },
@@ -9,12 +11,23 @@ const MOCK_ORDERS = [
 const TECHNICIANS = ['Tomasz W.', 'Marek K.', 'Piotr Z.'];
 
 export default function CoordinatorView() {
-  const [orders, setOrders] = useState(MOCK_ORDERS);
+  const { addToast } = useToast();
+  const [orders, setOrders] = useLocalStorage('eventcore_orders', MOCK_ORDERS);
 
   const assignTechnician = (orderId: string, tech: string) => {
     setOrders(orders.map(o => 
       o.id === orderId ? { ...o, status: `Przypisano: ${tech}` } : o
     ));
+    addToast(`[TEST] Zadanie przypisane do ${tech}`, 'success', 3000);
+  };
+
+  const downloadContract = (orderId: string) => {
+    addToast(`[SYMULACJA] Pobieranie kontraktu dla ${orderId}...`, 'info', 2000);
+    // W rzeczywistej aplikacji byłoby tu pobieranie PDF z backendu
+    const link = document.createElement('a');
+    link.href = '/sample-contract.html';
+    link.download = `contract-${orderId}-WZOR.html`;
+    link.click();
   };
 
   return (
@@ -28,13 +41,14 @@ export default function CoordinatorView() {
 
       <div className="grid gap-6">
         {orders.map(order => (
-          <div key={order.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+          <div key={order.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
             <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
               <div className="flex items-center gap-3">
                 <span className="font-mono font-semibold text-gray-700">{order.id}</span>
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${
                   order.status === 'Nowe' ? 'bg-yellow-100 text-yellow-800' : 
-                  'bg-green-100 text-green-800'
+                  order.status.includes('Przypisano') ? 'bg-green-100 text-green-800' :
+                  'bg-blue-100 text-blue-800'
                 }`}>
                   {order.status}
                 </span>
@@ -68,7 +82,7 @@ export default function CoordinatorView() {
                 </ul>
               </div>
 
-              <div className="flex-1 bg-gray-50 p-4 rounded-lg border border-gray-100">
+              <div className="flex-1 space-y-3">
                 <h4 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
                   <User size={16} />
                   Przypisz technika
@@ -91,6 +105,13 @@ export default function CoordinatorView() {
                     <span className="font-medium">Zadanie przypisane</span>
                   </div>
                 )}
+                <button
+                  onClick={() => downloadContract(order.id)}
+                  className="w-full mt-2 px-3 py-2 text-sm bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 font-medium"
+                >
+                  <FileText size={16} />
+                  Pobierz umowę (WZÓR)
+                </button>
               </div>
             </div>
           </div>
